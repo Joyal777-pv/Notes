@@ -1,0 +1,17 @@
+:root {
+  font-family: Arial, system-ui, sans-serif;
+  color: #111;
+  background: #f2effc;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
