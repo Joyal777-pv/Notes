@@ -6,3 +6,7 @@ __pycache__/
 .venv/
 /backend/docs/*
 !/backend/docs/.gitkeep
+
+tasks.txt
+/crew/study_plan.md
+/crew/.venv312/

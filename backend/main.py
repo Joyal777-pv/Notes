@@ -77,3 +77,23 @@ def upload(file: UploadFile):
         path.replace(DOCS_DIR / name)
 
     return {"message": f"Added {name} ({count} pieces). Ask me!", "pieces": collection.count()}
+# ---------- DAY 3: the agent door ----------
+from agent_langchain import ask_agent
+from tools import make_quiz
+
+
+@app.post("/quiz")
+def quiz(q: Question):
+    if not collection.count():
+        return {"answer": "Upload a PDF first so I can make a quiz from your notes."}
+    return {"answer": make_quiz(q.question)}
+
+
+@app.post("/agent")
+def agent(q: Question):
+    answer, steps = ask_agent(q.question)
+    return {"answer": answer, "steps": steps}
+# ---------- DAY 3: the live voice door ----------
+from voice import router as voice_router
+
+app.include_router(voice_router)
